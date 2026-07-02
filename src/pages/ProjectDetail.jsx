@@ -235,7 +235,20 @@ export default function ProjectDetail() {
                   <button className="icon-button" disabled={!canChangeMemberRole} onClick={() => setEditingMember(member)} aria-label="Sửa quyền" title="Sửa quyền">
                     <Edit size={16} />
                   </button>
-                  <button className="icon-button danger" disabled={!canChangeMemberRole} onClick={async () => { await projectApi.removeMember(id, member.employeeId, "", { actorRole: role, actorEmployeeId: employeeId }); load(); }} aria-label="Xóa">
+                  <button
+                    className="icon-button danger"
+                    disabled={!canChangeMemberRole}
+                    onClick={async () => {
+                      if (!confirm(`Xóa thành viên ${member.name} khỏi dự án?`)) return;
+                      try {
+                        await projectApi.removeMember(id, member.employeeId, "", { actorRole: role, actorEmployeeId: employeeId });
+                        load();
+                      } catch (err) {
+                        alert(formatApiError(err));
+                      }
+                    }}
+                    aria-label="Xóa"
+                  >
                     <Trash2 size={16} />
                   </button>
                 </div>
